@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LawSathi - Simplify Indian Laws</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Animate CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-scale-balanced"></i> LawSathi</h1>
+                <p>Simplifying Indian Laws</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#document"><i class="fas fa-file-upload"></i> Upload</a></li>
+                <li><a href="#search"><i class="fas fa-search"></i> Search</a></li>
+                <li><a href="#faq"><i class="fas fa-comments"></i> FAQ</a></li>
+                <li><a href="#helplines"><i class="fas fa-phone"></i> Help</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Background Animation -->
+    <section id="home" class="hero">
+        <div class="stars"></div>
+        <div class="container hero-content">
+            <div class="hero-text animate__animated animate__fadeInUp">
+                <h2>Understanding Indian Laws Made Simple</h2>
+                <p>Legal information in English, Hindi, and Marathi - Simplified for Everyone</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-lg" onclick="scrollToSection('document')">
+                        <i class="fas fa-arrow-right"></i> Get Started
+                    </button>
+                    <button class="btn btn-secondary btn-lg" onclick="scrollToSection('search')">
+                        <i class="fas fa-book"></i> Explore Laws
+                    </button>
+                </div>
+            </div>
+            <div class="hero-illustration">
+                <div class="floating-card">
+                    <i class="fas fa-balance-scale"></i>
+                    <p>Justice for All</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title">Why Choose Our Platform?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>Document Analysis</h3>
+                    <p>Upload legal documents and get instant simplifications in 3 languages</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Law Search</h3>
+                    <p>Search any Indian law or section with real-life examples</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>FAQ Chatbot</h3>
+                    <p>Ask legal questions and get instant answers with helplines</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>3 Languages</h3>
+                    <p>English, Hindi, and Marathi for maximum accessibility</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile Friendly</h3>
+                    <p>Works perfectly on all devices - desktop, tablet, mobile</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>100% Free</h3>
+                    <p>No registration required, completely free and secure</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Document Upload Section -->
+    <section id="document" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-file-upload"></i> Simplify Legal Documents
+            </h2>
+            <div class="upload-box glass-effect">
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <h3>Paste Your Document or Upload File</h3>
+                <textarea id="legalText"
+                    placeholder="Paste your legal document here (e.g., FIR copy, Contract, Notice...)"
+                    rows="10"></textarea>
+
+                <input type="file" id="fileInput" style="display:none;" accept=".txt,.pdf,.docx,.doc">
+
+                <div class="upload-buttons">
+                    <button class="btn btn-secondary" onclick="triggerFileUpload()">
+                        <i class="fas fa-file-upload"></i> Upload Document (PDF, Word, TXT)
+                    </button>
+                    <button class="btn btn-primary" onclick="analyzeLegalDocument()">
+                        <i class="fas fa-magic"></i> Analyze Document
+                    </button>
+                </div>
+                <p style="margin-top: 15px; font-size: 13px; color: var(--light-text);">
+                    <i class="fas fa-info-circle"></i> We support PDF, Word (.docx), and TXT file uploads.
+                </p>
+            </div>
+
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+            <script>
+                // Initialize PDF.js worker
+                if (window.pdfjsLib) {
+                    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+                }
+            </script>
+            <script src="js/legal-sections.js"></script>
+            <script src="js/main.js"></script>
+            <script src="js/gemini-chatbot.js"></script>
+
+            <div id="documentResult" class="result-box glass-effect" style="display:none;">
+                <h3><i class="fas fa-chart-bar"></i> Analysis Results</h3>
+
+                <div class="tabs">
+                    <button class="tab-button active" onclick="switchTab('english')">
+                        <i class="fas fa-language"></i> English
+                    </button>
+                    <button class="tab-button" onclick="switchTab('hindi')">
+                        <i class="fas fa-language"></i> हिंदी
+                    </button>
+                    <button class="tab-button" onclick="switchTab('marathi')">
+                        <i class="fas fa-language"></i> मराठी
+                    </button>
+                </div>
+
+                <div id="english" class="tab-content active">
+                    <h4><i class="fas fa-book-open"></i> Simple English Explanation</h4>
+                    <div id="englishExplanation"></div>
+                </div>
+
+                <div id="hindi" class="tab-content">
+                    <h4><i class="fas fa-book-open"></i> सरल हिंदी व्याख्या</h4>
+                    <div id="hindiExplanation"></div>
+                </div>
+
+                <div id="marathi" class="tab-content">
+                    <h4><i class="fas fa-book-open"></i> सोपी मराठी व्याख्या</h4>
+                    <div id="marathiExplanation"></div>
+                </div>
+
+                <div id="sections" class="detected-sections glass-effect" style="display:none;">
+                    <h4><i class="fas fa-gavel"></i> Detected Legal Sections</h4>
+                    <ul id="sectionsList"></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Legal Sections -->
+    <section id="search" class="section alternate">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-search"></i> Search Indian Laws & Sections
+            </h2>
+            <p class="section-subtitle">Search for any legal section or law instantly</p>
+
+            <div class="search-box glass-effect">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput"
+                        placeholder="Search: IPC 420, Consumer Rights, FIR, Domestic Violence..."
+                        onkeyup="searchLaws()">
+                </div>
+                <div id="searchResults" class="search-results glass-effect"></div>
+            </div>
+
+            <div id="legalSectionResult" class="result-box glass-effect" style="display:none;">
+                <div class="tabs">
+                    <button class="tab-button active" onclick="switchTab('section-english')">
+                        <i class="fas fa-language"></i> English
+                    </button>
+                    <button class="tab-button" onclick="switchTab('section-hindi')">
+                        <i class="fas fa-language"></i> हिंदी
+                    </button>
+                    <button class="tab-button" onclick="switchTab('section-marathi')">
+                        <i class="fas fa-language"></i> मराठी
+                    </button>
+                </div>
+
+                <div id="section-english" class="tab-content active">
+                    <h4><i class="fas fa-question-circle"></i> What is this law about?</h4>
+                    <p id="sectionEnglish"></p>
+
+                    <h4><i class="fas fa-calendar"></i> When does it apply?</h4>
+                    <p id="whenApplies"></p>
+
+                    <h4><i class="fas fa-gavel"></i> What is the punishment?</h4>
+                    <p id="punishment"></p>
+
+                    <h4><i class="fas fa-shield-alt"></i> What are your rights?</h4>
+                    <p id="yourRights"></p>
+
+                    <h4><i class="fas fa-lightbulb"></i> Real-life Example:</h4>
+                    <p id="example"></p>
+                </div>
+
+                <div id="section-hindi" class="tab-content">
+                    <h4><i class="fas fa-question-circle"></i> यह कानून किसके बारे में है?</h4>
+                    <p id="sectionHindi"></p>
+
+                    <h4><i class="fas fa-calendar"></i> यह कब लागू होता है?</h4>
+                    <p id="whenApplesHindi"></p>
+
+                    <h4><i class="fas fa-gavel"></i> सजा क्या है?</h4>
+                    <p id="punishmentHindi"></p>
+
+                    <h4><i class="fas fa-shield-alt"></i> आपके अधिकार क्या हैं?</h4>
+                    <p id="yourRightsHindi"></p>
+
+                    <h4><i class="fas fa-lightbulb"></i> वास्तविक जीवन का उदाहरण:</h4>
+                    <p id="exampleHindi"></p>
+                </div>
+
+                <div id="section-marathi" class="tab-content">
+                    <h4><i class="fas fa-question-circle"></i> हा कायदा काय विषयी आहे?</h4>
+                    <p id="sectionMarathi"></p>
+
+                    <h4><i class="fas fa-calendar"></i> हा केव्हा लागू होतो?</h4>
+                    <p id="whenApplesMarathi"></p>
+
+                    <h4><i class="fas fa-gavel"></i> शिक्षा काय आहे?</h4>
+                    <p id="punishmentMarathi"></p>
+
+                    <h4><i class="fas fa-shield-alt"></i> तुमचे अधिकार काय आहेत?</h4>
+                    <p id="yourRightsMarathi"></p>
+
+                    <h4><i class="fas fa-lightbulb"></i> वास्तविक जीवनाचे उदाहरण:</h4>
+                    <p id="exampleMarathi"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Chatbot Section -->
+    <section id="faq" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-comments"></i> Legal FAQ & Chatbot
+            </h2>
+            <p class="section-subtitle">Ask your legal questions in simple language</p>
+
+            <div class="faq-container glass-effect">
+                <div class="faq-input">
+                    <div class="input-wrapper">
+                        <i class="fas fa-edit"></i>
+                        <textarea id="faqQuestion" placeholder="Ask your legal question here..." rows="3"></textarea>
+                    </div>
+                    <button class="btn btn-primary" onclick="answerFAQ()">
+                        <i class="fas fa-paper-plane"></i> Get Answer
+                    </button>
+                </div>
+
+                <div id="faqResult" class="result-box glass-effect" style="display:none;">
+                    <div class="tabs">
+                        <button class="tab-button active" onclick="switchTab('faq-english')">
+                            <i class="fas fa-language"></i> English
+                        </button>
+                        <button class="tab-button" onclick="switchTab('faq-hindi')">
+                            <i class="fas fa-language"></i> हिंदी
+                        </button>
+                        <button class="tab-button" onclick="switchTab('faq-marathi')">
+                            <i class="fas fa-language"></i> मराठी
+                        </button>
+                    </div>
+
+                    <div id="faq-english" class="tab-content active">
+                        <h4><i class="fas fa-lightbulb"></i> Answer (English):</h4>
+                        <div id="faqAnswerEnglish"></div>
+                    </div>
+
+                    <div id="faq-hindi" class="tab-content">
+                        <h4><i class="fas fa-lightbulb"></i> उत्तर (हिंदी):</h4>
+                        <div id="faqAnswerHindi"></div>
+                    </div>
+
+                    <div id="faq-marathi" class="tab-content">
+                        <h4><i class="fas fa-lightbulb"></i> उत्तर (मराठी):</h4>
+                        <div id="faqAnswerMarathi"></div>
+                    </div>
+
+                    <div id="faqHelpline" class="helpline-box glass-effect" style="display:none;">
+                        <h4><i class="fas fa-phone-alt"></i> Relevant Helplines:</h4>
+                        <ul id="helplineList"></ul>
+                    </div>
+                </div>
+
+                <div class="faq-quick">
+                    <h4><i class="fas fa-star"></i> Common Questions:</h4>
+                    <div class="faq-buttons">
+                        <button class="faq-btn" onclick="quickFAQ('How to file FIR?')">
+                            <i class="fas fa-file-alt"></i> How to file FIR?
+                        </button>
+                        <button class="faq-btn" onclick="quickFAQ('What are Consumer Rights?')">
+                            <i class="fas fa-shopping-cart"></i> Consumer Rights
+                        </button>
+                        <button class="faq-btn" onclick="quickFAQ('What to do about domestic violence?')">
+                            <i class="fas fa-hand-fist"></i> Domestic Violence
+                        </button>
+                        <button class="faq-btn" onclick="quickFAQ('How to claim insurance?')">
+                            <i class="fas fa-shield-alt"></i> Insurance Claims
+                        </button>
+                        <button class="faq-btn" onclick="quickFAQ('What is bail?')">
+                            <i class="fas fa-key"></i> What is Bail?
+                        </button>
+                        <button class="faq-btn" onclick="quickFAQ('How to file a case?')">
+                            <i class="fas fa-gavel"></i> How to file a case?
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Helplines Section -->
+    <section id="helplines" class="section alternate">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-phone"></i> Important Helplines & Contacts
+            </h2>
+            <p class="section-subtitle">Quick access to emergency and legal helpline numbers</p>
+
+            <div class="helplines-grid">
+                <div class="helpline-card glass-effect">
+                    <div class="helpline-icon">
+                        <i class="fas fa-siren"></i>
+                    </div>
+                    <h3>🚨 Emergency</h3>
+                    <div class="helpline-item">
+                        <strong>Police</strong><br>
+                        <span class="number">100</span>
+                    </div>
+                    <div class="helpline-item">
+                        <strong>Ambulance</strong><br>
+                        <span class="number">102</span>
+                    </div>
+                </div>
+
+                <div class="helpline-card glass-effect">
+                    <div class="helpline-icon">
+                        <i class="fas fa-female"></i>
+                    </div>
+                    <h3>👩‍⚖️ Women's Safety</h3>
+                    <div class="helpline-item">
+                        <strong>Women Helpline</strong><br>
+                        <span class="number">1091</span>
+                    </div>
+                    <div class="helpline-item">
+                        <strong>Domestic Violence</strong><br>
+                        <span class="number">181</span>
+                    </div>
+                </div>
+
+                <div class="helpline-card glass-effect">
+                    <div class="helpline-icon">
+                        <i class="fas fa-gavel"></i>
+                    </div>
+                    <h3>⚖️ Legal Support</h3>
+                    <div class="helpline-item">
+                        <strong>Legal Services</strong><br>
+                        <span class="number">1800-180-1111</span>
+                    </div>
+                    <div class="helpline-item">
+                        <strong>Consumer Helpline</strong><br>
+                        <span class="number">1800-11-4000</span>
+                    </div>
+                </div>
+
+                <div class="helpline-card glass-effect">
+                    <div class="helpline-icon">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <h3>👶 Child Support</h3>
+                    <div class="helpline-item">
+                        <strong>Child Helpline</strong><br>
+                        <span class="number">1098</span>
+                    </div>
+                    <div class="helpline-item">
+                        <strong>POCSO Cases</strong><br>
+                        <span class="number">1800-180-5500</span>
+                    </div>
+                </div>
+
+                <div class="helpline-card glass-effect">
+                    <div class="helpline-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>💼 Labor Rights</h3>
+                    <div class="helpline-item">
+                        <strong>Labor Department</strong><br>
+                        <span class="number">State Specific</span>
+                    </div>
+                    <div class="helpline-item">
+                        <strong>Sexual Harassment</strong><br>
+                        <span class="number">POSH Committee</span>
+                    </div>
+                </div>
+
+                <div class="helpline-card glass-effect">
+                    <div class="helpline-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>🏠 Tenant Rights</h3>
+                    <div class="helpline-item">
+                        <strong>Municipal Corp.</strong><br>
+                        <span class="number">State Specific</span>
+                    </div>
+                    <div class="helpline-item">
+                        <strong>Free Legal Aid</strong><br>
+                        <span class="number">1800-180-1111</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-scale-balanced"></i> LawSathi</h3>
+                    <p>Simplifying Indian Laws for Everyone</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#document">Upload Document</a></li>
+                        <li><a href="#search">Search Laws</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Languages</h4>
+                    <ul>
+                        <li>English</li>
+                        <li>हिंदी (Hindi)</li>
+                        <li>मराठी (Marathi)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>⚠️ <strong>Disclaimer:</strong> Legal information only, not professional advice.</p>
+                <p>&copy; 2026 LawSathi | Made with ❤️ for Legal Awareness</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
